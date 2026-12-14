@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jynoh00.algorithm</title>
+  <meta name="description" content="Per aspera ad astra">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    // 저장해 둔 테마를 첫 렌더링 전에 적용해서 깜빡임을 막는다
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+  <style>
+    /* 첫 진입 인트로: React보다 먼저 그려지도록 여기 인라인으로 둔다 */
+    #intro {
+      --i-bg: #f2f4f6;
+      --i-text: #191f28;
+      --i-sub: #8b95a1;
+      --i-blue: #3182f6;
+      --i-glow: rgba(49, 130, 246, 0);
+      --i-shadow: 0 12px 28px rgba(49, 130, 246, 0.28);
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #intro {
+        --i-bg: #101013;
+        --i-text: #f2f4f6;
+        --i-sub: #7e8691;
+        --i-blue: #4593fc;
+        --i-glow: rgba(69, 147, 252, 0.16);
+        --i-shadow: 0 0 44px rgba(69, 147, 252, 0.45);
+      }
+    }
+    :root[data-theme="dark"] #intro {
+      --i-bg: #101013;
+      --i-text: #f2f4f6;
+      --i-sub: #7e8691;
+      --i-blue: #4593fc;
+      --i-glow: rgba(69, 147, 252, 0.16);
+      --i-shadow: 0 0 44px rgba(69, 147, 252, 0.45);
+    }
+    .intro-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, var(--i-glow), transparent 42%), var(--i-bg);
+    }
+    .intro-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 0 16px;
+      text-align: center;
+    }
+    /* 날아갈 때 헤더와 같은 기준(왼쪽 위)으로 크기가 줄도록 한다 */
+    .intro-logo, .intro-name, .intro-motto { transform-origin: 0 0; }
+    .intro-logo {
+      width: clamp(56px, 12vw, 68px);
+      height: clamp(56px, 12vw, 68px);
+      border-radius: 30%;
+      box-shadow: var(--i-shadow);
+      opacity: 0;
+      animation: intro-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s forwards;
+    }
+    .intro-name {
+      color: var(--i-text);
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      opacity: 0;
+      animation: intro-up 0.5s ease 0.25s forwards;
+    }
+    .intro-name span { color: var(--i-blue); }
+    .intro-motto {
+      color: var(--i-sub);
+      font-size: clamp(13px, 2vw, 15px);
+      font-style: italic;
+      line-height: 1.6;
+      white-space: nowrap;
+      opacity: 0;
+      animation: intro-up 0.5s ease 0.45s forwards;
+    }
+    .intro-enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      margin-top: 18px;
+      padding: 0 22px 0 26px;
+      border: none;
+      border-radius: 999px;
+      background: var(--i-blue);
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      opacity: 0;
+      animation: intro-up 0.5s ease 0.7s forwards;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .intro-enter:focus-visible { outline: 2px solid var(--i-blue); outline-offset: 3px; }
+    /* 키보드가 없는 터치 화면에서는 "Tap to enter"로 바꿔 보여준다 */
+    .label-touch { display: none; }
+    @media (hover: none) and (pointer: coarse) {
+      .label-key { display: none; }
+      .label-touch { display: inline; }
+    }
+    @keyframes intro-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+    @keyframes intro-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* 인트로가 떠 있는 동안 본문은 숨겼다가, 들어가면 살짝 올라오며 나타난다 */
+    main { transition: opacity 0.5s ease 0.6s, transform 0.5s ease 0.6s; }
+    html.intro-gate { overflow: hidden; }
+    html.intro-gate main { opacity: 0; transform: translateY(16px); }
+    /* 날아가는 동안에는 진짜 헤더 로고/이름을 숨겨서 두 개가 겹쳐 보이지 않게 한다 */
+    html.intro-gate .brand-logo,
+    html.intro-gate .brand-name,
+    html.intro-gate .brand-motto { visibility: hidden; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-logo, .intro-name, .intro-motto, .intro-enter { animation: none; opacity: 1; }
+      main { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="intro">
+    <div class="intro-bg"></div>
+    <div class="intro-inner">
+      <img class="intro-logo" src="./favicon.svg" alt="">
+      <div class="intro-name">jynoh00<span>.algorithm</span></div>
+      <div class="intro-motto">Per aspera ad astra</div>
+      <button type="button" class="intro-enter" aria-label="들어가기">
+        <span class="label-key">Press Enter</span>
+        <span class="label-touch">Tap to enter</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var intro = document.getElementById("intro");
+      var hash = location.hash;
+
+      // 글 주소로 바로 들어온 경우에는 인트로 없이 글을 보여준다
+      if (hash && hash !== "#" && hash !== "#/") {
+        intro.parentNode.removeChild(intro);
+        return;
+      }
+      root.classList.add("intro-gate");
+
+      var button = intro.querySelector(".intro-enter");
+      var bg = intro.querySelector(".intro-bg");
+      var pairs = [
+        [intro.querySelector(".intro-logo"), ".brand-logo"],
+        [intro.querySelector(".intro-name"), ".brand-name"],
+        [intro.querySelector(".intro-motto"), ".brand-motto"],
+      ];
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var started = false;
+
+      // 버튼에 포커스가 없어도 Enter / Space로 들어갈 수 있게 한다
+      function onKey(e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          button.click();
+        }
+      }
+      document.addEventListener("keydown", onKey);
+
+      function finish() {
+        if (intro.parentNode) intro.parentNode.removeChild(intro);
+        root.classList.remove("intro-gate");
+      }
+
+      // React가 헤더를 그릴 때까지 기다린다 (보통 이미 그려져 있다)
+      function whenHeaderReady(cb, tries) {
+        if (document.querySelector(".brand-name")) return cb(true);
+        if ((tries || 0) > 120) return cb(false);
+        requestAnimationFrame(function () { whenHeaderReady(cb, (tries || 0) + 1); });
+      }
+
+      function fly() {
+        // 로고가 먼저 빠르게 자리를 잡고 글자가 살짝 늦게 따라가서 서로 겹쳐 지나가지 않게 한다
+        var timing = {
+          ".brand-logo": { duration: 700, delay: 0, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+          ".brand-name": { duration: 750, delay: 90, easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
+          ".brand-motto": { duration: 750, delay: 150, easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
+        };
+        var animations = [];
+
+        pairs.forEach(function (pair) {
+          var el = pair[0];
+          var target = document.querySelector(pair[1]);
+          if (!el || !target) return;
+          // 등장 애니메이션을 끝난 상태로 고정한 뒤 위치를 잰다
+          el.style.animation = "none";
+          el.style.opacity = "1";
+          var from = el.getBoundingClientRect();
+          var to = target.getBoundingClientRect();
+          var scale = pair[1] === ".brand-logo"
+            ? to.width / from.width
+            : parseFloat(getComputedStyle(target).fontSize) / parseFloat(getComputedStyle(el).fontSize);
+          var dx = to.left - from.left;
+          var dy = to.top - from.top;
+          var t = timing[pair[1]];
+          animations.push(el.animate(
+            [{ transform: "none" }, { transform: "translate(" + dx + "px, " + dy + "px) scale(" + scale + ")" }],
+            { duration: t.duration, delay: t.delay, easing: t.easing, fill: "both" }
+          ));
+        });
+
+        button.animate(
+          [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(8px) scale(0.96)" }],
+          { duration: 220, easing: "ease-out", fill: "forwards" }
+        );
+        bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, delay: 150, easing: "ease", fill: "forwards" });
+        root.classList.remove("intro-gate"); // 본문이 올라오기 시작한다
+        // 진짜 헤더는 착지할 때까지 숨겨둔다
+        document.querySelectorAll(".brand-logo, .brand-name, .brand-motto").forEach(function (n) {
+          n.style.visibility = "hidden";
+        });
+
+        Promise.all(animations.map(function (a) { return a.finished; })).then(function () {
+          document.querySelectorAll(".brand-logo, .brand-name, .brand-motto").forEach(function (n) {
+            n.style.visibility = "";
+          });
+          finish();
+        });
+      }
+
+      button.addEventListener("click", function () {
+        if (started) return;
+        started = true;
+        document.removeEventListener("keydown", onKey);
+        if (reduce || !Element.prototype.animate) {
+          intro.style.transition = "opacity 0.3s ease";
+          intro.style.opacity = "0";
+          setTimeout(finish, 300);
+          return;
+        }
+        whenHeaderReady(function (ready) {
+          if (ready) fly();
+          else finish();
+        });
+      });
+    })();
+  </script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
