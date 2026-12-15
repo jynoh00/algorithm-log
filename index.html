@@ -19,6 +19,7 @@
       --i-blue: #3182f6;
       --i-glow: rgba(49, 130, 246, 0);
       --i-shadow: 0 12px 28px rgba(49, 130, 246, 0.28);
+      --i-desc: #4e5968;
       position: fixed;
       inset: 0;
       z-index: 100;
@@ -41,7 +42,7 @@
       text-align: center;
     }
     /* 날아갈 때 헤더와 같은 기준(왼쪽 위)으로 크기가 줄도록 한다 */
-    .intro-logo, .intro-name, .intro-motto { transform-origin: 0 0; }
+    .intro-logo, .intro-name, .intro-motto, .intro-desc { transform-origin: 0 0; }
     .intro-logo {
       width: clamp(56px, 12vw, 68px);
       height: clamp(56px, 12vw, 68px);
@@ -70,6 +71,28 @@
       opacity: 0;
       animation: intro-up 0.5s ease 0.45s forwards;
     }
+    /* 헤더의 .brand-desc와 같은 비율(em)로 그려서, 날아가 줄어들면 그대로 겹친다 */
+    .intro-desc {
+      display: flex;
+      align-items: center;
+      gap: 0.54em;
+      margin-top: -6px;
+      color: var(--i-desc);
+      font-size: clamp(14px, 2.2vw, 16px);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      opacity: 0;
+      animation: intro-up 0.5s ease 0.6s forwards;
+    }
+    .intro-desc::before {
+      content: "";
+      flex: none;
+      width: 1.08em;
+      height: 0.16em;
+      border-radius: 0.16em;
+      background: var(--i-blue);
+    }
     .intro-enter {
       display: inline-flex;
       align-items: center;
@@ -87,7 +110,7 @@
       letter-spacing: -0.01em;
       cursor: pointer;
       opacity: 0;
-      animation: intro-up 0.5s ease 0.7s forwards;
+      animation: intro-up 0.5s ease 0.8s forwards;
       -webkit-tap-highlight-color: transparent;
     }
     .intro-enter:focus-visible { outline: 2px solid var(--i-blue); outline-offset: 3px; }
@@ -107,10 +130,11 @@
     /* 날아가는 동안에는 진짜 헤더 로고/이름을 숨겨서 두 개가 겹쳐 보이지 않게 한다 */
     html.intro-gate .brand-logo,
     html.intro-gate .brand-name,
-    html.intro-gate .brand-motto { visibility: hidden; }
+    html.intro-gate .brand-motto,
+    html.intro-gate .brand-desc { visibility: hidden; }
 
     @media (prefers-reduced-motion: reduce) {
-      .intro-logo, .intro-name, .intro-motto, .intro-enter { animation: none; opacity: 1; }
+      .intro-logo, .intro-name, .intro-motto, .intro-desc, .intro-enter { animation: none; opacity: 1; }
       main { transition: none; }
     }
   </style>
@@ -122,6 +146,7 @@
       <img class="intro-logo" src="./favicon.svg" alt="">
       <div class="intro-name">jynoh00<span>.algorithm</span></div>
       <div class="intro-motto">Per aspera ad astra</div>
+      <div class="intro-desc">코딩 테스트 문제 풀이 기록 블로그</div>
       <button type="button" class="intro-enter" aria-label="들어가기">
         <span class="label-key">Press Enter</span>
         <span class="label-touch">Tap to enter</span>
@@ -148,6 +173,7 @@
         [intro.querySelector(".intro-logo"), ".brand-logo"],
         [intro.querySelector(".intro-name"), ".brand-name"],
         [intro.querySelector(".intro-motto"), ".brand-motto"],
+        [intro.querySelector(".intro-desc"), ".brand-desc"],
       ];
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var started = false;
@@ -179,6 +205,7 @@
           ".brand-logo": { duration: 700, delay: 0, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
           ".brand-name": { duration: 750, delay: 90, easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
           ".brand-motto": { duration: 750, delay: 150, easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
+          ".brand-desc": { duration: 750, delay: 210, easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
         };
         var animations = [];
 
@@ -210,12 +237,12 @@
         bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, delay: 150, easing: "ease", fill: "forwards" });
         root.classList.remove("intro-gate"); // 본문이 올라오기 시작한다
         // 진짜 헤더는 착지할 때까지 숨겨둔다
-        document.querySelectorAll(".brand-logo, .brand-name, .brand-motto").forEach(function (n) {
+        document.querySelectorAll(".brand-logo, .brand-name, .brand-motto, .brand-desc").forEach(function (n) {
           n.style.visibility = "hidden";
         });
 
         Promise.all(animations.map(function (a) { return a.finished; })).then(function () {
-          document.querySelectorAll(".brand-logo, .brand-name, .brand-motto").forEach(function (n) {
+          document.querySelectorAll(".brand-logo, .brand-name, .brand-motto, .brand-desc").forEach(function (n) {
             n.style.visibility = "";
           });
           finish();

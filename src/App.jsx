@@ -6,6 +6,7 @@ const SITE_NAME = "jynoh00";
 const SITE_SUFFIX = ".algorithm";
 const SITE_TITLE = SITE_NAME + SITE_SUFFIX;
 const SITE_MOTTO = "Per aspera ad astra";
+const SITE_DESC = "코딩 테스트 문제 풀이 기록 블로그";
 const PAGE_SIZE = 5;
 
 // 글을 보고 목록으로 돌아왔을 때 불러온 개수를 유지한다
@@ -50,6 +51,7 @@ export default function App() {
               <span className="brand-suffix">{SITE_SUFFIX}</span>
             </span>
             <span className="brand-motto">{SITE_MOTTO}</span>
+            <span className="brand-desc">{SITE_DESC}</span>
           </span>
         </a>
       </header>

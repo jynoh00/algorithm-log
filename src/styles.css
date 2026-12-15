@@ -104,6 +104,27 @@ main { padding-bottom: clamp(48px, 10vw, 80px); }
   text-overflow: ellipsis;
 }
 
+.brand-desc {
+  display: flex;
+  align-items: center;
+  gap: 0.54em;
+  margin-top: 5px;
+  color: var(--text-2);
+  font-size: clamp(12px, 0.3vw + 11px, 13px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-desc::before {
+  content: "";
+  flex: none;
+  width: 1.08em;
+  height: 0.16em;
+  border-radius: 0.16em;
+  background: var(--blue);
+}
+
 /* ───────── 칩 ───────── */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
