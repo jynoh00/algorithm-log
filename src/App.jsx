@@ -52,7 +52,6 @@ export default function App() {
             <span className="brand-motto">{SITE_MOTTO}</span>
           </span>
         </a>
-        <ThemeToggle />
       </header>
 
       <main>
@@ -61,53 +60,6 @@ export default function App() {
         {slug && !post && <NotFound />}
       </main>
     </div>
-  );
-}
-
-function currentTheme() {
-  const set = document.documentElement.dataset.theme;
-  if (set === "light" || set === "dark") return set;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-function ThemeToggle() {
-  const [theme, setTheme] = useState(currentTheme);
-  const dark = theme === "dark";
-
-  const toggle = () => {
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // 저장이 막힌 환경에서는 이번 방문에만 적용된다
-    }
-    setTheme(next);
-  };
-
-  return (
-    <button
-      type="button"
-      className="theme-toggle"
-      role="switch"
-      aria-checked={dark}
-      aria-label="다크 모드"
-      title={dark ? "라이트 모드로 전환" : "다크 모드로 전환"}
-      onClick={toggle}
-    >
-      <span className="theme-knob" aria-hidden="true">
-        {dark ? (
-          <svg viewBox="0 0 24 24" width="14" height="14">
-            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-            <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
-            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
-          </svg>
-        )}
-      </span>
-    </button>
   );
 }
 

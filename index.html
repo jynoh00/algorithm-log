@@ -10,13 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-  <script>
-    // 저장해 둔 테마를 첫 렌더링 전에 적용해서 깜빡임을 막는다
-    try {
-      var saved = localStorage.getItem("theme");
-      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-    } catch (e) {}
-  </script>
   <style>
     /* 첫 진입 인트로: React보다 먼저 그려지도록 여기 인라인으로 둔다 */
     #intro {
@@ -32,24 +25,6 @@
       display: grid;
       place-items: center;
       font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) #intro {
-        --i-bg: #101013;
-        --i-text: #f2f4f6;
-        --i-sub: #7e8691;
-        --i-blue: #4593fc;
-        --i-glow: rgba(69, 147, 252, 0.16);
-        --i-shadow: 0 0 44px rgba(69, 147, 252, 0.45);
-      }
-    }
-    :root[data-theme="dark"] #intro {
-      --i-bg: #101013;
-      --i-text: #f2f4f6;
-      --i-sub: #7e8691;
-      --i-blue: #4593fc;
-      --i-glow: rgba(69, 147, 252, 0.16);
-      --i-shadow: 0 0 44px rgba(69, 147, 252, 0.45);
     }
     .intro-bg {
       position: absolute;

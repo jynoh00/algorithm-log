@@ -17,7 +17,6 @@
   --memo: #f9fafb;
   --tape: rgba(49, 130, 246, 0.16);
   --shadow: 0 8px 24px rgba(0, 27, 55, 0.07);
-  --knob: #ffffff;
   --plum: #f04452;
 
   --code-keyword: #3182f6;
@@ -26,66 +25,6 @@
   --code-number: #f2711c;
   --code-comment: #8b95a1;
   --code-pre: #e5484d;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #101013;
-    --paper: #1b1b21;
-    --fill: #25252d;
-    --fill-strong: #32323b;
-    --line: #2e2e37;
-    --text: #f2f4f6;
-    --text-body: #d1d6db;
-    --text-2: #b0b8c1;
-    --text-3: #7e8691;
-    --blue: #4593fc;
-    --blue-text: #6aa9ff;
-    --blue-weak: rgba(49, 130, 246, 0.18);
-    --mark: rgba(255, 195, 66, 0.24);
-    --memo: #22222a;
-    --tape: rgba(69, 147, 252, 0.22);
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    --knob: #f2f4f6;
-  --plum: #ff6b78;
-
-    --code-keyword: #6aa9ff;
-    --code-type: #b39dff;
-    --code-string: #3fd08f;
-    --code-number: #ff9f5a;
-    --code-comment: #737b86;
-    --code-pre: #ff7a7e;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #101013;
-  --paper: #1b1b21;
-  --fill: #25252d;
-  --fill-strong: #32323b;
-  --line: #2e2e37;
-  --text: #f2f4f6;
-  --text-body: #d1d6db;
-  --text-2: #b0b8c1;
-  --text-3: #7e8691;
-  --blue: #4593fc;
-  --blue-text: #6aa9ff;
-  --blue-weak: rgba(49, 130, 246, 0.18);
-  --mark: rgba(255, 195, 66, 0.24);
-  --memo: #22222a;
-  --tape: rgba(69, 147, 252, 0.22);
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --knob: #f2f4f6;
-  --plum: #ff6b78;
-
-  --code-keyword: #6aa9ff;
-  --code-type: #b39dff;
-  --code-string: #3fd08f;
-  --code-number: #ff9f5a;
-  --code-comment: #737b86;
-  --code-pre: #ff7a7e;
 }
 
 /* ───────── 기본 ───────── */
@@ -184,42 +123,6 @@ main { padding-bottom: clamp(48px, 10vw, 80px); }
 
 
 .chip-blue { background: var(--blue-weak); color: var(--blue-text); }
-
-/* 다크 모드 토글 */
-.theme-toggle {
-  flex: none;
-  position: relative;
-  width: 52px;
-  height: 30px;
-  padding: 0;
-  border: none;
-  border-radius: 999px;
-  background: var(--fill-strong);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.theme-toggle[aria-checked="true"] { background: var(--blue); }
-
-.theme-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-
-.theme-knob {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--knob);
-  color: var(--blue);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-  transition: transform 0.2s ease;
-}
-
-.theme-toggle[aria-checked="true"] .theme-knob { transform: translateX(22px); }
 
 /* ───────── 목록 ───────── */
 
